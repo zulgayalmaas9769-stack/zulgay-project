@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">زلگی الماس - طراح و توسعه‌دهنده نرم‌افزار</title>
+    <!-- کتابخانه انیمیشن GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #07090e;
+            --bg-secondary: #0f172a;
+            --bg-card: rgba(15, 23, 42, 0.75);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-color: #6366f1;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --shadow-glow: 0 15px 35px -10px rgba(99, 102, 241, 0.35);
+            --header-bg: rgba(7, 9, 14, 0.92);
+            --font-main: Tahoma, sans-serif;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f1f5f9;
+            --bg-secondary: #ffffff;
+            --bg-card: rgba(255, 255, 255, 0.9);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-color: #4f46e5;
+            --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #9333ea 50%, #db2777 100%);
+            --border-color: rgba(0, 0, 0, 0.1);
+            --shadow-glow: 0 15px 35px -10px rgba(79, 70, 229, 0.2);
+            --header-bg: rgba(241, 245, 249, 0.92);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-main);
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* هدر کاملاً استاندارد و ریسپانسیو */
+        header {
+            background: var(--header-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 0;
+        }
+
+        .header-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand-avatar-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid var(--accent-color);
+            box-shadow: var(--shadow-glow);
+            flex-shrink: 0;
+        }
+
+        .brand-avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-name {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        /* منوی دسکتاپ */
+        .nav-links {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+            background: var(--bg-secondary);
+            padding: 4px;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--accent-gradient);
+            border-radius: 30px;
+            z-index: -1;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.35s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: #ffffff;
+        }
+
+        .nav-item:hover::before, .nav-item.active::before {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* شماره واتساپ هدر */
+        .whatsapp-header-box {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .whatsapp-link {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: #ffffff !important;
+            padding: 6px 12px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-link:hover {
+            transform: translateY(-2px);
+        }
+
+        .whatsapp-icon {
+            width: 16px;
+            height: 16px;
+            fill: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .whatsapp-number {
+            direction: ltr;
+            letter-spacing: 0.5px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .lang-select, .theme-toggle {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 6px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* دکمه منوی همبرگری موبایل */
+        .menu-toggle-btn {
+            display: none;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            padding: 6px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 110px 16px 0 16px;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 40px 10px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .headline {
+            font-size: 2.3rem;
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 16px;
+        }
+
+        .headline span {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bio {
+            font-size: 0.98rem;
+            color: var(--text-secondary);
+            max-width: 680px;
+            margin: 0 auto 30px auto;
+        }
+
+        .section-intro-banner {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 22px 16px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            backdrop-filter: blur(12px);
+        }
+
+        .section-intro-banner h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-intro-banner p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .projects-grid, .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .project-card, .service-card, .about-container {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        .project-img-wrapper {
+            width: 100%;
+            height: 175px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+        }
+
+        .project-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .project-card h3, .service-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .project-card p, .service-card p, .service-features li {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            margin-bottom: 10px;
+        }
+
+        .service-card.featured {
+            background: var(--bg-secondary);
+            border: 2px solid var(--accent-color);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .service-price {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin: 10px 0;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+
+        .service-features li {
+            padding: 4px 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .cta-btn {
+            display: block;
+            text-align: center;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .cta-btn:hover {
+            border-color: var(--accent-color);
+            background: var(--accent-gradient);
+            color: #fff;
+        }
+
+        .service-card.featured .cta-btn {
+            background: var(--accent-gradient);
+            color: #fff;
+            border: none;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 25px;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .profile-photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 22px;
+            object-fit: cover;
+            border: 3px solid var(--accent-color);
+            box-shadow: var(--shadow-glow);
+            margin: 0 auto 14px auto;
+            display: block;
+        }
+
+        .about-badges {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .badge-item {
+            background: var(--bg-secondary);
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .skill-box {
+            background: var(--bg-secondary);
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .tags-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .tags-cloud span {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            border: 1px solid var(--border-color);
+        }
+
+        /* فوتر سایت */
+        .site-footer {
+            margin-top: 60px;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 40px 16px 20px 16px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid var(--accent-color);
+            display: inline-block;
+        }
+
+        .footer-links-list {
+            list-style: none;
+        }
+
+        .footer-links-list li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links-list li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-links-list li a::before {
+            content: '•';
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .footer-contact-badge {
+            background: var(--bg-card);
+            padding: 6px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        /* نقطه شکست هوشمند برای موبایل و تبلت (زیر ۱۰۰۰ پیکسل) */
+        @media(max-width: 1000px) {
+            .nav-links, .whatsapp-header-box, .header-actions {
+                display: none;
+            }
+            .menu-toggle-btn {
+                display: block;
+            }
+            .headline {
+                font-size: 1.8rem;
+            }
+            .about-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 400px) {
+            .brand-name {
+                font-size: 0.9rem;
+            }
+            .brand-avatar-box {
+                width: 34px;
+                height: 34px;
+            }
+        }
+
+        /* پنل منوی کشویی موبایل */
+        .mobile-menu-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 270px;
+            height: 100vh;
+            background: var(--bg-secondary);
+            border-left: 1px solid var(--border-color);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            padding: 25px 18px;
+            gap: 18px;
+            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .mobile-menu-drawer.open {
+            right: 0;
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+        }
+
+        .close-drawer-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .mobile-nav-item {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 9px 14px;
+            border-radius: 10px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .mobile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1500;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a href="#home" class="brand">
+                <div class="brand-avatar-box" id="avatarTilt">
+                    <img src="images/IMG_4800.JPG" alt="زلگی الماس" class="brand-avatar-img">
+                </div>
+                <span class="brand-name" data-i18n="brandName">زلگی الماس</span>
+            </a>
+
+            <!-- منوی دسکتاپ -->
+            <nav class="nav-links">
+                <a href="#home" class="nav-item active" data-i18n="navHome">خانه</a>
+                <a href="#portfolio" class="nav-item" data-i18n="navPortfolio">نمونه کار</a>
+                <a href="#steps" class="nav-item" data-i18n="navSteps">مراحل پروژه</a>
+                <a href="#services" class="nav-item" data-i18n="navServices">خدمات</a>
+                <a href="#about" class="nav-item" data-i18n="navAbout">درباره من</a>
+            </nav>
+
+            <!-- شماره واتساپ هدر (دسکتاپ) -->
+            <div class="whatsapp-header-box">
+                <a href="https://wa.me/93747379769" target="_blank" class="whatsapp-link" title="واتساپ ما">
+                    <svg class="whatsapp-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                    </svg>
+                    <span class="whatsapp-number">+93 74 737 9769</span>
+                </a>
+            </div>
+
+            <!-- دکمه‌های دسکتاپ -->
+            <div class="header-actions">
+                <select id="langSwitch" class="lang-select" onchange="changeLanguage(this.value)">
+                    <option value="fa">دری</option>
+                    <option value="ps">پښتو</option>
+                    <option value="en">English</option>
+                </select>
+
+                <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" title="تغییر حالت نمایش">
+                    🌙
+                </button>
+            </div>
+
+            <!-- دکمه همبرگری موبایل -->
+            <button class="menu-toggle-btn" id="menuToggleBtn">☰</button>
+        </div>
+    </header>
+
+    <!-- منوی کشویی موبایل -->
+    <div class="overlay" id="overlay"></div>
+    <div class="mobile-menu-drawer" id="mobileDrawer">
+        <div class="drawer-header">
+            <span style="font-weight: 800;" data-i18n="brandName">زلگی الماس</span>
+            <button class="close-drawer-btn" id="closeDrawerBtn">✕</button>
+        </div>
+        <div class="mobile-nav-links">
+            <a href="#home" class="mobile-nav-item drawer-link" data-i18n="navHome">خانه</a>
+            <a href="#portfolio" class="mobile-nav-item drawer-link" data-i18n="navPortfolio">نمونه کار</a>
+            <a href="#steps" class="mobile-nav-item drawer-link" data-i18n="navSteps">مراحل پروژه</a>
+            <a href="#services" class="mobile-nav-item drawer-link" data-i18n="navServices">خدمات</a>
+            <a href="#about" class="mobile-nav-item drawer-link" data-i18n="navAbout">درباره من</a>
+        </div>
+        <div class="mobile-actions">
+            <a href="https://wa.me/93747379769" target="_blank" class="whatsapp-link" style="justify-content: center; padding: 10px;">
+                <svg class="whatsapp-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                </svg>
+                <span class="whatsapp-number">+93 74 737 9769</span>
+            </a>
+            <div style="display: flex; gap: 8px;">
+                <select id="langSwitchMobile" class="lang-select" style="flex: 1;" onchange="changeLanguage(this.value)">
+                    <option value="fa">دری</option>
+                    <option value="ps">پښتو</option>
+                    <option value="en">English</option>
+                </select>
+                <button class="theme-toggle" id="themeToggleBtnMobile" onclick="toggleTheme()" style="flex: 1;">🌙 حالت</button>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section id="home" class="hero-section">
+            <div class="hero-badge animate-item">
+                <span data-i18n="heroBadge">✨ طراح و توسعه‌دهنده ارشد نرم‌افزار</span>
+            </div>
+
+            <h1 class="headline animate-item" data-i18n="heroHeadline">
+                خلق تجربه‌های دیجیتالی مدرن، <br>زیبا و <span>خیره‌کننده 🚀</span>
+            </h1>
+
+            <p class="bio animate-item" data-i18n="heroBio">
+                سلام، من زلگی الماس هستم — متخصص طراحی و کدنویسی وب‌سایت‌ها و اپلیکیشن‌های پیشرفته با بالاترین استانداردهای کیفیت و زیبایی بصری.
+            </p>
+        </section>
+
+        <!-- ۱. بخش نمونه کارها -->
+        <section id="portfolio" style="margin-top: 60px;">
+            <div class="section-intro-banner animate-card">
+                <h3 data-i18n="portIntroTitle">نمایشگاه خلاقیت، هنر طراحی و مهندسی نرم‌افزار</h3>
+                <p data-i18n="portIntroDesc">در این بخش مجموعه‌ای از برترین پروژه‌ها، پلتفرم‌های دیجیتالی و سیستم‌های اختصاصی پیاده‌سازی شده توسط من را ملاحظه می‌کنید که هر کدام با دقت، ظرافت و تکنولوژی‌های روز خلق شده‌اند.</p>
+            </div>
+
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="portfolioTitle">🎯 پروژه‌های برگزیده</h2>
+                <span style="color: var(--text-secondary); font-weight: 600; font-size: 0.85rem;">۲۰۲۲ — ۲۰۲۶</span>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card animate-card">
+                    <div class="project-img-wrapper"><img src="images/Screenshot 2026-09-22 095858.png" alt="پلتفرم"></div>
+                    <h3 data-i18n="p1Title">پلتفرم خدمات طراحی وب</h3>
+                    <p data-i18n="p1Desc">رابط کاربری پیشرفته و جامع برای شرکت دیجیتال مارکتینگ و توسعه وب.</p>
+                </div>
+                <div class="project-card animate-card">
+                    <div class="project-img-wrapper"><img src="images/Screenshot 2026-09-22 095931.png" alt="رستورانت"></div>
+                    <h3 data-i18n="p2Title">رستورانت لوکس س</h3>
+                    <p data-i18n="p2Desc">طراحی وب‌سایت بی‌نهایت زیبا، جذاب و دیدنی با منوی دیجیتال تعاملی.</p>
+                </div>
+                <div class="project-card animate-card">
+                    <div class="project-img-wrapper"><img src="images/Screenshot 2026-09-22 095858.png" alt="سوپرمارکت"></div>
+                    <h3 data-i18n="p3Title">سوپرمارکت آنلاین شهریار</h3>
+                    <p data-i18n="p3Desc">سیستم فروشگاهی مواد غذایی با تجربه کاربری روان و دسته‌بندی هوشمند.</p>
+                </div>
+                <div class="project-card animate-card">
+                    <div class="project-img-wrapper"><img src="images/Screenshot 2026-09-22 095931.png" alt="رستوران اصیل"></div>
+                    <h3 data-i18n="p4Title">وب‌سایت رستوران اصیل</h3>
+                    <p data-i18n="p4Desc">معرفی غذاهای سنتی و بین‌المللی در محیطی مجلل و مدرن.</p>
+                </div>
+                <div class="project-card animate-card">
+                    <div class="project-img-wrapper"><img src="images/Screenshot 2026-09-22 100007.png" alt="پورتفولیو"></div>
+                    <h3 data-i18n="p5Title">پورتفولیوی شخصی زلگی الماس</h3>
+                    <p data-i18n="p5Desc">وب‌سایت اختصاصی برای نمایش مهارت‌ها، سوابق و نمونه کارها.</p>
+                </div>
+                <div class="project-card animate-card">
+                    <div class="project-img-wrapper"><img src="images/Screenshot 2026-09-22 100112.png" alt="رستوران"></div>
+                    <h3 data-i18n="p6Title">سیستم مدیریت رستوران Zulgsy</h3>
+                    <p data-i18n="p6Desc">سامانه سفارش‌دهی آنلاین غذا و مدیریت پیشرفته دیتابیس.</p>
+                </div>
+                <div class="project-card animate-card">
+                    <div class="project-img-wrapper"><img src="images/Screenshot 2026-09-22 100157.png" alt="دیتابیس"></div>
+                    <h3 data-i18n="p7Title">رابط امن ورود پایگاه داده</h3>
+                    <p data-i18n="p7Desc">فرم احراز هویت بسیار شیک و مینیمال با لایه‌های امنیتی.</p>
+                </div>
+                <div class="project-card animate-card">
+                    <div class="project-img-wrapper"><img src="images/Screenshot 2026-09-22 100244.png" alt="لاگین"></div>
+                    <h3 data-i18n="p8Title">سیستم لاگین پیشرفته دیتابیس</h3>
+                    <p data-i18n="p8Desc">طراحی گرافیکی مدرن با گرادینت‌های پویا و تعاملی.</p>
+                </div>
+                <div class="project-card animate-card">
+                    <div class="project-img-wrapper"><img src="images/Screenshot 2026-09-22 100325.png" alt="رزومه"></div>
+                    <h3 data-i18n="p9Title">سیستم رزومه و بیوگرافی</h3>
+                    <p data-i18n="p9Desc">صفحه اطلاعات جامع تخصصی شامل مهارت‌ها و راه‌های ارتباطی.</p>
+                </div>
+                <div class="project-card animate-card">
+                    <div class="project-img-wrapper"><img src="images/Screenshot 2026-09-22 100403.png" alt="سافت‌ویر"></div>
+                    <h3 data-i18n="p10Title">سافت‌ویر هاوس زلگی</h3>
+                    <p data-i18n="p10Desc">پورتال شرکتی برای معرفی خدمات نرم‌افزاری و ارتباط با مشتریان.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ۲. بخش مراحل پروژه -->
+        <section id="steps" style="margin-top: 60px;">
+            <div class="section-intro-banner animate-card">
+                <h3 data-i18n="stepsIntroTitle">مسیر موفقیت؛ از یک ایده ساده تا خلق محصول نهایی</h3>
+                <p data-i18n="stepsIntroDesc">پروژه‌های شما اتفاقی ساخته نمی‌شوند! ما با یک فرآیند استاندارد، حساب‌شده و قدم‌به‌قدم پیش می‌رویم تا اطمینان حاصل کنیم که نتیجه کار دقیقاً مطابق میل و استانداردهای شماست.</p>
+            </div>
+
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="stepsTitle">📈 مراحل انجام پروژه</h2>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card animate-card">
+                    <h3 data-i18n="s1Title">💡 ۱. تحلیل و ایده‌پردازی</h3>
+                    <p data-i18n="s1Desc">بررسی دقیق نیازها، تعیین اهداف و ترسیم نقشه راه دقیق سیستم.</p>
+                </div>
+                <div class="project-card animate-card">
+                    <h3 data-i18n="s2Title">🎨 ۲. طراحی رابط کاربری (UI/UX)</h3>
+                    <p data-i18n="s2Desc">خلق طرح‌های مدرن، چشم‌نواز و کاملاً اختصاصی بر اساس استانداردهای روز.</p>
+                </div>
+                <div class="project-card animate-card">
+                    <h3 data-i18n="s3Title">⚡ ۳. توسعه و کدنویسی</h3>
+                    <p data-i18n="s3Desc">پیاده‌سازی بهینه، تمیز و قدرتمند بخش‌های فرانت‌اند و بک‌اند.</p>
+                </div>
+                <div class="project-card animate-card">
+                    <h3 data-i18n="s4Title">🚀 ۴. تست نهایی و انتشار</h3>
+                    <p data-i18n="s4Desc">بررسی کیفیت، سرعت، سازگاری و تحویل نهایی پروژه به مشتری.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ۳. بخش خدمات ما -->
+        <section id="services" style="margin-top: 60px;">
+            <div class="section-intro-banner animate-card">
+                <h3 data-i18n="srvIntroTitle">راهکارهای جامع و حرفه‌ای برای رشد کسب‌وکار شما</h3>
+                <p data-i18n="srvIntroDesc">چه در آغاز راه باشید و چه به دنبال ارتقای پلتفرم فعلی خود باشید، خدمات تخصصی ما با بالاترین کیفیت و مناسب‌ترین قیمت در خدمت اهداف دیجیتال شماست.</p>
+            </div>
+
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="servicesTitle">💎 تعرفه خدمات تخصصی</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card animate-card">
+                    <h3 data-i18n="srv1Title">مشاوره ساعتی</h3>
+                    <p data-i18n="srv1Desc">مشاوره فنی و معماری نرم‌افزار</p>
+                    <div class="service-price" data-i18n="srv1Price">توافقی</div>
+                    <a href="#" class="cta-btn" data-i18n="srv1Btn">ارتباط در واتساپ</a>
+                </div>
+                <div class="service-card featured animate-card">
+                    <h3 data-i18n="srv2Title">پکیج اقتصادی</h3>
+                    <p data-i18n="srv2Desc">مناسب برای کسب‌وکارهای نوپا</p>
+                    <div class="service-price">100$ - 150$</div>
+                    <ul class="service-features">
+                        <li data-i18n="srv2f1">✔ وب‌سایت تک‌صفحه‌ای</li>
+                        <li data-i18n="srv2f2">✔ ریسپانسیو و سازگار با موبایل</li>
+                        <li data-i18n="srv2f3">✔ سرعت بارگذاری بالا</li>
+                    </ul>
+                    <a href="#" class="cta-btn" data-i18n="srv2Btn">سفارش پکیج</a>
+                </div>
+                <div class="service-card animate-card">
+                    <h3 data-i18n="srv3Title">پکیج استاندارد</h3>
+                    <p data-i18n="srv3Desc">مناسب برای شرکت‌ها و فروشگاه‌ها</p>
+                    <div class="service-price">300$ - 500$</div>
+                    <ul class="service-features">
+                        <li data-i18n="srv3f1">✔ وب‌سایت چندصفحه‌ای حرفه‌ای</li>
+                        <li data-i18n="srv3f2">✔ پنل مدیریت اختصاصی</li>
+                        <li data-i18n="srv3f3">✔ اتصال به پایگاه داده امن</li>
+                    </ul>
+                    <a href="#" class="cta-btn" data-i18n="srv3Btn">سفارش پکیج</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ۴. بخش درباره من -->
+        <section id="about" style="margin-top: 60px;">
+            <div class="section-intro-banner animate-card">
+                <h3 data-i18n="aboutIntroTitle">آشنایی با خالق کدها، ایده‌ها و پلتفرم‌های دیجیتال</h3>
+                <p data-i18n="aboutIntroDesc">پشت هر سیستم قدرتمند و وب‌سایت جذابی، اشتیاق، پشتکار و تخصص یک توسعه‌دهنده قرار دارد. اینجا بیشتر با پیشینه، مهارت‌ها و انگیزه من آشنا شوید.</p>
+            </div>
+
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="aboutTitle">👨‍💻 درباره من</h2>
+            </div>
+            <div class="about-container animate-card">
+                <div>
+                    <img src="images/IMG_4800.JPG" alt="زلگی الماس" class="profile-photo" id="aboutPhotoTilt">
+                    <div class="about-badges">
+                        <span class="badge-item" data-i18n="aboutBadge1">🎓 فارغ‌التحصیل کامپیوتر ساینس</span>
+                        <span class="badge-item" data-i18n="aboutBadge2">⭐ ۵ سال سابقه حرفه‌ای</span>
+                    </div>
+                </div>
+                <div>
+                    <h2 style="font-size: 1.5rem; margin-bottom: 10px;"><span data-i18n="aboutGreeting">من</span> <span style="background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">زلگی الماس</span> <span data-i18n="aboutSubGreeting">هستم</span></h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 0.9rem;" data-i18n="aboutDesc">
+                        فارغ‌التحصیل رشته کامپیوتر ساینس از پوهنتون کندز[cite: 3]. با اشتیاق فراوان به دنیای برنامه‌نویسی و توسعه وب[cite: 3], تاکنون بیش از ۱۰۰۰+ پروژه موفق را پیاده‌سازی کرده‌ام و همواره در تلاشم تا بهترین و باکیفیت‌ترین محصولات دیجیتال را ارائه دهم.
+                    </p>
+                    <div class="skills-grid">
+                        <div class="skill-box">
+                            <h4 style="margin-bottom: 6px; font-size: 0.9rem;" data-i18n="skillWebTitle">🌐 وب و دیتابیس</h4>
+                            <div class="tags-cloud">
+                                <span>PHP</span><span>Laravel</span><span>MySQL</span><span>JavaScript</span><span>HTML/CSS</span>
+                            </div>
+                        </div>
+                        <div class="skill-box">
+                            <h4 style="margin-bottom: 6px; font-size: 0.9rem;" data-i18n="skillMobTitle">📱 ابزارها و موبایل</h4>
+                            <div class="tags-cloud">
+                                <span>Flutter</span><span>Dart</span><span>VS Code</span><span>Git</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- فوتر سایت -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4 data-i18n="fCol1Title">طراحی و توسعه وب</h4>
+                <ul class="footer-links-list">
+                    <li><a href="#" data-i18n="f1_1">طراحی سایت ورزشی</a></li>
+                    <li><a href="#" data-i18n="f1_2">طراحی سایت کودکان</a></li>
+                    <li><a href="#" data-i18n="f1_3">طراحی سایت خبری</a></li>
+                    <li><a href="#" data-i18n="f1_4">طراحی سایت بازاریابی شبکه‌ای</a></li>
+                    <li><a href="#" data-i18n="f1_5">طراحی سایت خشکبار</a></li>
+                    <li><a href="#" data-i18n="f1_6">سئو سایت</a></li>
+                    <li><a href="#" data-i18n="f1_7">طراحی سایت پنل اس ام اس</a></li>
+                    <li><a href="#" data-i18n="f1_8">طراحی سایت ترجمه</a></li>
+                    <li><a href="#" data-i18n="f1_9">سئو سایت فروشگاهی</a></li>
+                    <li><a href="#" data-i18n="f1_10">ثبت مکان در اسنپ</a></li>
+                    <li><a href="#" data-i18n="f1_11">ثبت مکان در نشان</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 data-i18n="fCol2Title">سیستم‌های پیشرفته</h4>
+                <ul class="footer-links-list">
+                    <li><a href="#" data-i18n="f2_1">طراحی سایت گردشگری</a></li>
+                    <li><a href="#" data-i18n="f2_2">طراحی سایت مارکت پلیس</a></li>
+                    <li><a href="#" data-i18n="f2_3">انتقال سایت قدیم به جدید</a></li>
+                    <li><a href="#" data-i18n="f2_4">طراحی سایت دینامیک</a></li>
+                    <li><a href="#" data-i18n="f2_5">طراحی سایت استاتیک</a></li>
+                    <li><a href="#" data-i18n="f2_6">طراحی سایت متریال دیزاین</a></li>
+                    <li><a href="#" data-i18n="f2_7">طراحی سایت ارزان</a></li>
+                    <li><a href="#" data-i18n="f2_8">طراحی گرافیک سایت</a></li>
+                    <li><a href="#" data-i18n="f2_9">روش های طراحی سایت</a></li>
+                    <li><a href="#" data-i18n="f2_10">طراحی سایت نمایشگاهی</a></li>
+                    <li><a href="#" data-i18n="f2_11">طراحی سایت هنری</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 data-i18n="fCol3Title">خدمات سازمانی</h4>
+                <ul class="footer-links-list">
+                    <li><a href="#" data-i18n="f3_1">طراحی سایت با MVC</a></li>
+                    <li><a href="#" data-i18n="f3_2">طراحی سایت شخصی</a></li>
+                    <li><a href="#" data-i18n="f3_3">طراحی سایت دانشگاهی</a></li>
+                    <li><a href="#" data-i18n="f3_4">طراحی سایت آموزشی</a></li>
+                    <li><a href="#" data-i18n="f3_5">طراحی سایت سازمانی</a></li>
+                    <li><a href="#" data-i18n="f3_6">طراحی سایت شهرداری</a></li>
+                    <li><a href="#" data-i18n="f3_7">طراحی سایت صنعتی</a></li>
+                    <li><a href="#" data-i18n="f3_8">طراحی سایت شرکت ساختمانی</a></li>
+                    <li><a href="#" data-i18n="f3_9">طراحی سایت پزشکی</a></li>
+                    <li><a href="#" data-i18n="f3_10">طراحی سایت بازرگانی</a></li>
+                    <li><a href="#" data-i18n="f3_11">طراحی سایت پوشاک</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 data-i18n="fCol4Title">خدمات فروشگاهی</h4>
+                <ul class="footer-links-list">
+                    <li><a href="#" data-i18n="f4_1">طراحی سایت فروشگاهی</a></li>
+                    <li><a href="#" data-i18n="f4_2">طراحی سایت شرکتی</a></li>
+                    <li><a href="#" data-i18n="f4_3">هزینه طراحی سایت</a></li>
+                    <li><a href="#" data-i18n="f4_4">مراحل طراحی سایت</a></li>
+                    <li><a href="#" data-i18n="f4_5">سفارش طراحی سایت</a></li>
+                    <li><a href="#" data-i18n="f4_6">قرارداد طراحی سایت</a></li>
+                    <li><a href="#" data-i18n="f4_7">شرکت طراحی سایت افغانستان</a></li>
+                    <li><a href="#" data-i18n="f4_8">طراحی سایت حرفه‌ای</a></li>
+                    <li><a href="#" data-i18n="f4_9">طراحی سایت ریسپانسیو (واکنش‌گرا)</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-contact-badge" data-i18n="footerCountry">
+                📍 افغانستان
+            </div>
+            <p data-i18n="footerCopy">© تمامی حقوق برای زلگی الماس محفوظ است | ۲۰۲۶</p>
+        </div>
+    </footer>
+
+    <!-- کدهای جاوااسکریپت -->
+    <script>
+        const translations = {
+            fa: {
+                pageTitle: "زلگی الماس - طراح و توسعه‌دهنده نرم‌افزار",
+                brandName: "زلگی الماس",
+                navHome: "خانه",
+                navPortfolio: "نمونه کار",
+                navSteps: "مراحل پروژه",
+                navServices: "خدمات",
+                navAbout: "درباره من",
+                heroBadge: "✨ طراح و توسعه‌دهنده ارشد نرم‌افزار",
+                heroHeadline: "خلق تجربه‌های دیجیتالی مدرن، <br>زیبا و <span>خیره‌کننده 🚀</span>",
+                heroBio: "سلام، من زلگی الماس هستم — متخصص طراحی و کدنویسی وب‌سایت‌ها و اپلیکیشن‌های پیشرفته با بالاترین استانداردهای کیفیت و زیبایی بصری.",
+                portIntroTitle: "نمایشگاه خلاقیت، هنر طراحی و مهندسی نرم‌افزار",
+                portIntroDesc: "در این بخش مجموعه‌ای از برترین پروژه‌ها، پلتفرم‌های دیجیتالی و سیستم‌های اختصاصی پیاده‌سازی شده توسط من را ملاحظه می‌کنید که هر کدام با دقت، ظرافت و تکنولوژی‌های روز خلق شده‌اند.",
+                portfolioTitle: "🎯 پروژه‌های برگزیده",
+                p1Title: "پلتفرم خدمات طراحی وب", p1Desc: "رابط کاربری پیشرفته و جامع برای شرکت دیجیتال مارکتینگ و توسعه وب.",
+                p2Title: "رستورانت لوکس س", p2Desc: "طراحی وب‌سایت بی‌نهایت زیبا، جذاب و دیدنی با منوی دیجیتال تعاملی.",
+                p3Title: "سوپرمارکت آنلاین شهریار", p3Desc: "سیستم فروشگاهی مواد غذایی با تجربه کاربری روان و دسته‌بندی هوشمند.",
+                p4Title: "وب‌سایت رستوران اصیل", p4Desc: "معرفی غذاهای سنتی و بین‌المللی در محیطی مجلل و مدرن.",
+                p5Title: "پورتفولیوی شخصی زلگی الماس", p5Desc: "وب‌سایت اختصاصی برای نمایش مهارت‌ها، سوابق و نمونه کارها.",
+                p6Title: "سیستم مدیریت رستوران Zulgsy", p6Desc: "سامانه سفارش‌دهی آنلاین غذا و مدیریت پیشرفته دیتابیس.",
+                p7Title: "رابط امن ورود پایگاه داده", p7Desc: "فرم احراز هویت بسیار شیک و مینیمال با لایه‌های امنیتی.",
+                p8Title: "سیستم لاگین پیشرفته دیتابیس", p8Desc: "طراحی گرافیکی مدرن با گرادینت‌های پویا و تعاملی.",
+                p9Title: "سیستم رزومه و بیوگرافی", p9Desc: "صفحه اطلاعات جامع تخصصی شامل مهارت‌ها و راه‌های ارتباطی.",
+                p10Title: "سافت‌ویر هاوس زلگی", p10Desc: "پورتال شرکتی برای معرفی خدمات نرم‌افزاری و ارتباط با مشتریان.",
+                stepsIntroTitle: "مسیر موفقیت؛ از یک ایده ساده تا خلق محصول نهایی",
+                stepsIntroDesc: "پروژه‌های شما اتفاقی ساخته نمی‌شوند! ما با یک فرآیند استاندارد، حساب‌شده و قدم‌به‌قدم پیش می‌رویم تا اطمینان حاصل کنیم که نتیجه کار دقیقاً مطابق میل و استانداردهای شماست.",
+                stepsTitle: "📈 مراحل انجام پروژه",
+                s1Title: "💡 ۱. تحلیل و ایده‌پردازی", s1Desc: "بررسی دقیق نیازها، تعیین اهداف و ترسیم نقشه راه دقیق سیستم.",
+                s2Title: "🎨 ۲. طراحی رابط کاربری (UI/UX)", s2Desc: "خلق طرح‌های مدرن، چشم‌نواز و کاملاً اختصاصی بر اساس استانداردهای روز.",
+                s3Title: "⚡ ۳. توسعه و کدنویسی", s3Desc: "پیاده‌سازی بهینه، تمیز و قدرتمند بخش‌های فرانت‌اند و بک‌اند.",
+                s4Title: "🚀 ۴. تست نهایی و انتشار", s4Desc: "بررسی کیفیت، سرعت، سازگاری و تحویل نهایی پروژه به مشتری.",
+                srvIntroTitle: "راهکارهای جامع و حرفه‌ای برای رشد کسب‌وکار شما",
+                srvIntroDesc: "چه در آغاز راه باشید و چه به دنبال ارتقای پلتفرم فعلی خود باشید، خدمات تخصصی ما با بالاترین کیفیت و مناسب‌ترین قیمت در خدمت اهداف دیجیتال شماست.",
+                servicesTitle: "💎 تعرفه خدمات تخصصی",
+                srv1Title: "مشاوره ساعتی", srv1Desc: "مشاوره فنی و معماری نرم‌افزار", srv1Price: "توافقی", srv1Btn: "ارتباط در واتساپ",
+                srv2Title: "پکیج اقتصادی", srv2Desc: "مناسب برای کسب‌وکارهای نوپا", srv2f1: "✔ وب‌سایت تک‌صفحه‌ای", srv2f2: "✔ ریسپانسیو و سازگار با موبایل", srv2f3: "✔ سرعت بارگذاری بالا", srv2Btn: "سفارش پکیج",
+                srv3Title: "پکیج استاندارد", srv3Desc: "مناسب برای شرکت‌ها و فروشگاه‌ها", srv3f1: "✔ وب‌سایت چندصفحه‌ای حرفه‌ای", srv3f2: "✔ پنل مدیریت اختصاصی", srv3f3: "✔ اتصال به پایگاه داده امن", srv3Btn: "سفارش پکیج",
+                aboutIntroTitle: "آشنایی با خالق کدها، ایده‌ها و پلتفرم‌های دیجیتال",
+                aboutIntroDesc: "پشت هر سیستم قدرتمند و وب‌سایت جذابی، اشتیاق، پشتکار و تخصص یک توسعه‌دهنده قرار دارد. اینجا بیشتر با پیشینه، مهارت‌ها و انگیزه من آشنا شوید.",
+                aboutTitle: "👨‍💻 درباره من",
+                aboutBadge1: "🎓 فارغ‌التحصیل کامپیوتر ساینس", aboutBadge2: "⭐ ۵ سال سابقه حرفه‌ای",
+                aboutGreeting: "من", aboutSubGreeting: "هستم",
+                aboutDesc: "فارغ‌التحصیل رشته کامپیوتر ساینس از پوهنتون کندز[cite: 3]. با اشتیاق فراوان به دنیای برنامه‌نویسی و توسعه وب[cite: 3], تاکنون بیش از ۱۰۰۰+ پروژه موفق را پیاده‌سازی کرده‌ام و همواره در تلاشم تا بهترین و باکیفیت‌ترین محصولات دیجیتال را ارائه دهم.",
+                skillWebTitle: "🌐 وب و دیتابیس", skillMobTitle: "📱 ابزارها و موبایل",
+                fCol1Title: "طراحی و توسعه وب", fCol2Title: "سیستم‌های پیشرفته", fCol3Title: "خدمات سازمانی", fCol4Title: "خدمات فروشگاهی",
+                f1_1: "طراحی سایت ورزشی", f1_2: "طراحی سایت کودکان", f1_3: "طراحی سایت خبری", f1_4: "طراحی سایت بازاریابی شبکه‌ای", f1_5: "طراحی سایت خشکبار", f1_6: "سئو سایت", f1_7: "طراحی سایت پنل اس ام اس", f1_8: "طراحی سایت ترجمه", f1_9: "سئو سایت فروشگاهی", f1_10: "ثبت مکان در اسنپ", f1_11: "ثبت مکان در نشان",
+                f2_1: "طراحی سایت گردشگری", f2_2: "طراحی سایت مارکت پلیس", f2_3: "انتقال سایت قدیم به جدید", f2_4: "طراحی سایت دینامیک", f2_5: "طراحی سایت استاتیک", f2_6: "طراحی سایت متریال دیزاین", f2_7: "طراحی سایت ارزان", f2_8: "طراحی گرافیک سایت", f2_9: "روش های طراحی سایت", f2_10: "طراحی سایت نمایشگاهی", f2_11: "طراحی سایت هنری",
+                f3_1: "طراحی سایت با MVC", f3_2: "طراحی سایت شخصی", f3_3: "طراحی سایت دانشگاهی", f3_4: "طراحی سایت آموزشی", f3_5: "طراحی سایت سازمانی", f3_6: "طراحی سایت شهرداری", f3_7: "طراحی سایت صنعتی", f3_8: "طراحی سایت شرکت ساختمانی", f3_9: "طراحی سایت پزشکی", f3_10: "طراحی سایت بازرگانی", f3_11: "طراحی سایت پوشاک",
+                f4_1: "طراحی سایت فروشگاهی", f4_2: "طراحی سایت شرکتی", f4_3: "هزینه طراحی سایت", f4_4: "مراحل طراحی سایت", f4_5: "سفارش طراحی سایت", f4_6: "قرارداد طراحی سایت", f4_7: "شرکت طراحی سایت افغانستان", f4_8: "طراحی سایت حرفه‌ای", f4_9: "طراحی سایت ریسپانسیو (واکنش‌گرا)",
+                footerCountry: "📍 افغانستان", footerCopy: "© تمامی حقوق برای زلگی الماس محفوظ است | ۲۰۲۶"
+            },
+            ps: {
+                pageTitle: "زلگی الماس - د سافټویر ډیزاینر او پرمخوونکی",
+                brandName: "زلگی الماس",
+                navHome: "کور پاڼه",
+                navPortfolio: "نمونه کارونه",
+                navSteps: "د پروژې پړاوونه",
+                navServices: "خدمات",
+                navAbout: "زما په اړه",
+                heroBadge: "✨ د سافټویر لوړ پوړی ډیزاینر او پرمخوونکی",
+                heroHeadline: "د عصري، ښکلو او ځلیدونکو <br>ډیجیټل تجربو خلق کول <span>🚀</span>",
+                heroBio: "سلام، زه زلگی الماس یم — د پرمختللو ویب پاڼو او اپلیکیشنونو د ډیزاین او کوډ کولو مسلکي متخصص د لوړ کیفیت او ښکلا معیارونو سره.",
+                portIntroTitle: "د خلاقیت، ډیزاین هنر او سافټویر انجینرۍ نندارتون",
+                portIntroDesc: "پدې برخه کې تاسو زما لخوا پلي شوي تر ټولو غوره پروژې، ډیجیټل پلتفرمونه او ځانګړي سیسټمونه ګورئ چې هر یو په دقت، ظرافت او د نن ورځې ټیکنالوژیو سره جوړ شوي دي.",
+                portfolioTitle: "🎯 غوره شوې پروژې",
+                p1Title: "د ویب ډیزاین خدماتو پلتفرم", p1Desc: "د ډیجیټل مارکیټینګ او ویب پراختیا شرکت لپاره پرمختللی او بشپړ کارن انٹرفیس.",
+                p2Title: "س لوکس رستورانت", p2Desc: "د متقابل ډیجیټل مینو سره خورا ښکلی، جذاب او لیدونکی ویب پاڼه ډیزاین.",
+                p3Title: "شهریار آنلاین سوپر مارکیټ", p3Desc: "د خوراکي توکو پلورنځي سیستم د روان کارن تجربې او هوښیار کټګوریو سره.",
+                p4Title: "اصیل رستورانت ویب پاڼه", p4Desc: "په عالي او عصري چاپیریال کې د دودیزو او نړیوالو خواړو معرفي.",
+                p5Title: "د زلگی الماس شخصي پورټفولیو", p5Desc: "د مهارتونو، سوابقو او نمونه کارونو د ښودلو لپاره ځانګړې ویب پاڼه.",
+                p6Title: "Zulgsy رستورانت مدیریت سیستم", p6Desc: "د آنلاین خوړو امر کولو سیسټم او پرمختللی ډیټابیس مدیریت.",
+                p7Title: "د ډیټابیس خوندي ننوتلو انٹرفیس", p7Desc: "د امنیتي طبقو سره خورا ښکلی او لږترلږه د تایید فورم.",
+                p8Title: "پرمختللی ډیټابیس لاګین سیستم", p8Desc: "د متحرک او تعاملي گرادینټونو سره عصري ګرافیک ډیزاین.",
+                p9Title: "د رزومې او ژوندلیک سیستم", p9Desc: "د مهارتونو او اړیکو لارو په شمول د مسلکي جامع معلوماتو پاڼه.",
+                p10Title: "زلگی سافټویر هاوس", p10Desc: "د سافټویر خدماتو معرفي کولو او له پیرودونکو سره د اړیکو لپاره شرکت پورټل.",
+                stepsIntroTitle: "د بریالیتوب لاره؛ له یوې ساده مفکورې تر وروستي محصول پورې",
+                stepsIntroDesc: "ستاسو پروژې په ناڅاپي توګه نه جوړیږي! موږ د یو معیاري، حساب شوي او ګام په ګام پروسې سره مخ ته ځو ترڅو ډاډ ترلاسه کړو چې د کار پایله په سمه توګه ستاسو د غوښتنو او معیارونو سره سمه ده.",
+                stepsTitle: "📈 د پروژې ترسره کولو پړاوونه",
+                s1Title: "💡 ۱. تحلیل او نظر جوړونه", s1Desc: "د اړتیاو دقیق چک کول، د اهدافو ټاکل او د سیسټم د لارې نقشې رسمول.",
+                s2Title: "🎨 ۲. د کارن انٹرفیس ډیزاین (UI/UX)", s2Desc: "د ورځنیو معیارونو پراساس د عصري، چشم‌نواز او په بشپړ ډول ځانګړو ډیزاینونو خلق کول.",
+                s3Title: "⚡ ۳. پراختیا او کوډ کول", s3Desc: "د فرنټ انډ او بیک انډ برخو غوره، پاک او پیاوړی پلي کول.",
+                s4Title: "🚀 ۴. وروستۍ ازموینه او خپرول", s4Desc: "د کیفیت، سرعت، مطابقت چک کول او پیرودونکي ته د پروژې وروستۍ سپارل.",
+                srvIntroTitle: "ستاسو د سوداګرۍ ودې لپاره جامع او مسلکي حل لارې",
+                srvIntroDesc: "که تاسو په پیل کې یاست یا غواړئ خپل اوسنی پلتفرم لوړ کړئ، زموږ مسلکي خدمات د لوړ کیفیت او خورا مناسب قیمت سره ستاسو د ډیجیټل اهدافو لپاره چمتو دي.",
+                servicesTitle: "💎 د مسلکي خدماتو تعرفې",
+                srv1Title: "ساعتي مشوره", srv1Desc: "تخنيکي او سافټویر معمارۍ مشوره", srv1Price: "توافقي", srv1Btn: "په واټساپ اړیکه",
+                srv2Title: "اقتصادي پکیج", srv2Desc: "د پیل کونکو سوداګرۍ لپاره مناسب", srv2f1: "✔ یوه پاڼه لرونکې ویب پاڼه", srv2f2: "✔ ریسپانسیو او د موبایل سره مطابقت لرونکی", srv2f3: "✔ د لوړ بار کولو سرعت", srv2Btn: "پکیج فرمایش",
+                srv3Title: "معیاري پکیج", srv3Desc: "د شرکتونو او پلورنځیو لپاره مناسب", srv3f1: "✔ مسلکي څو پاڼه لرونکې ویب پاڼه", srv3f2: "✔ ځانګیری مدیریت پینل", srv3f3: "✔ خوندي ډیټابیس سره وصل", srv3f3: "✔ خوندي ډیټابیس سره وصل", srv3Btn: "پکیج فرمایش",
+                aboutIntroTitle: "د کوډونو، نظرونو او ډیجیټل پلتفرمونو له خالق سره آشنایی",
+                aboutIntroDesc: "د هر پیاوړي سیسټم او زړه راښکونکې ویب پاڼې تر شا، د یو پرمخوونکي لیوالتیا، هڅه او تخصص شتون لري. دلته زما د شالید، مهارتونو او انګیزې په اړه نور معلومات ترلاسه کړئ.",
+                aboutTitle: "👨‍💻 زما په اړه",
+                aboutBadge1: "🎓 د کامپیوتر ساینس فارغ", aboutBadge2: "⭐ ۵ کاله مسلکي تجربه",
+                aboutGreeting: "زه", aboutSubGreeting: "یم",
+                aboutDesc: "د کندز پوهنتون د کامپیوتر ساینس پوهنځي فارغ. د پروګرام کولو او ویب پراختیا نړۍ سره په لویه لیوالتیا، تر دې دمه مې له ۱۰۰۰+ څخه زیاتې بریاوې پروژې پلي کړي دي او تل هڅه کوم چې غوره او تر ټولو لوړ کیفیت ډیجیټل محصولات وړاندې کړم.",
+                skillWebTitle: "🌐 ویب او ډیتابیس", skillMobTitle: "📱 وسایل او موبایل",
+                fCol1Title: "د ویب ډیزاین او پراختیا", fCol2Title: "پرمختللي سیسټمونه", fCol3Title: "سازماني خدمات", fCol4Title: "د پلورنځي خدمات",
+                f1_1: "د ورزشي سایټ ډیزاین", f1_2: "د ماشومانو سایټ ډیزاین", f1_3: "د خبري سایټ ډیزاین", f1_4: "د شبکې مارکیټینګ سایټ ډیزاین", f1_5: "د وچې میوې سایټ ډیزاین", f1_6: "سایټ سی او (SEO)", f1_7: "د ایس ایم ایس پینل سایټ ډیزاین", f1_8: "د ژباړې سایټ ډیزاین", f1_9: "د پلورنځي سایټ سی او", f1_10: "په سنپ کې د ځای ثبتول", f1_11: "په نشان کې د ځای ثبتول",
+                f2_1: "د سیاحت سایټ ډیزاین", f2_2: "د مارکیټ پلیس سایټ ډیزاین", f2_3: "د پخواني څخه نوي سایټ ته لیږدول", f2_4: "د متحرک سایټ ډیزاین", f2_5: "د سټاټیک سایټ ډیزاین", f2_6: "د مټریل ډیزاین سایټ", f2_7: "ارزان سایټ ډیزاین", f2_8: "د سایټ ګرافیک ډیزاین", f2_9: "د سایټ ډیزاین میتودونه", f2_10: "د نندارتون سایټ ډیزاین", f2_11: "د هنر سایټ ډیزاین",
+                f3_1: "د MVC سره سایټ ډیزاین", f3_2: "شخصي سایټ ډیزاین", f3_3: "د پوهنتون سایټ ډیزاین", f3_4: "ښوونیز سایټ ډیزاین", f3_5: "سازماني سایټ ډیزاین", f3_6: "د ښاروالۍ سایټ ډیزاین", f3_7: "صنعتي سایټ ډیزاین", f3_8: "د ودانیو شرکت سایټ ډیزاین", f3_9: "طبي سایټ ډیزاین", f3_10: "تجارتي سایټ ډیزاین", f3_11: "د جامو سایټ ډیزاین",
+                f4_1: "د پلورنځي سایټ ډیزاین", f4_2: "د شرکت سایټ ډیزاین", f4_3: "د سایټ ډیزاین لګښت", f4_4: "د سایټ ډیزاین پړاوونه", f4_5: "د سایټ ډیزاین فرمایش", f4_6: "د سایټ ډیزاین قرارداد", f4_7: "د افغانستان د سایټ ډیزاین شرکت", f4_8: "مسلکي سایټ ډیزاین", f4_9: "ریسپانسیو سایټ ډیزاین",
+                footerCountry: "📍 افغانستان", footerCopy: "© ټول حقونه د زلگی الماس سره خوندي دي | ۲۰۲۶"
+            },
+            en: {
+                pageTitle: "Zulgay Almaas - Software Designer & Developer",
+                brandName: "Zulgay Almaas",
+                navHome: "Home",
+                navPortfolio: "Portfolio",
+                navSteps: "Project Steps",
+                navServices: "Services",
+                navAbout: "About Me",
+                heroBadge: "✨ Senior Software Designer & Developer",
+                heroHeadline: "Creating Modern, Beautiful & <br>Stunning Digital Experiences <span>🚀</span>",
+                heroBio: "Hello, I'm Zulgay Almaas — a specialist in designing and coding advanced websites and applications with the highest standards of quality and visual aesthetics.",
+                portIntroTitle: "Showcase of Creativity, Design Art & Software Engineering",
+                portIntroDesc: "In this section, you will explore a curated collection of top-tier projects, digital platforms, and custom systems crafted by me, each built with precision, elegance, and modern technology.",
+                portfolioTitle: "🎯 Featured Projects",
+                p1Title: "Web Design Services Platform", p1Desc: "Advanced and comprehensive UI for digital marketing and web development agency.",
+                p2Title: "S Luxury Restaurant", p2Desc: "Extremely beautiful, attractive and engaging website with interactive digital menu.",
+                p3Title: "Shahriyar Online Supermarket", p3Desc: "Grocery e-commerce system with smooth UX and smart categorization.",
+                p4Title: "Aseel Restaurant Website", p4Desc: "Introducing traditional and international cuisines in a luxurious and modern environment.",
+                p5Title: "Zulgay Almaas Personal Portfolio", p5Desc: "Dedicated website to showcase skills, experience, and projects.",
+                p6Title: "Zulgsy Restaurant Management System", p6Desc: "Online food ordering portal and advanced database management.",
+                p7Title: "Secure Database Login Interface", p7Desc: "Sleek and minimal authentication form with security layers.",
+                p8Title: "Advanced Database Login System", p8Desc: "Modern graphical design featuring dynamic and interactive gradients.",
+                p9Title: "Resume & Biography System", p9Desc: "Comprehensive professional information page including skills and contact channels.",
+                p10Title: "Zulgay Software House", p10Desc: "Corporate portal for introducing software solutions and client communication.",
+                stepsIntroTitle: "The Path to Success; From a Simple Idea to Final Product",
+                stepsIntroDesc: "Your projects don't just happen by chance! We follow a standard, calculated, and step-by-step process to ensure the final result perfectly matches your expectations and standards.",
+                stepsTitle: "📈 Project Execution Steps",
+                s1Title: "💡 1. Analysis & Ideation", s1Desc: "Detailed requirements gathering, goal setting, and blueprinting system roadmap.",
+                s2Title: "🎨 2. UI/UX Design", s2Desc: "Crafting modern, eye-catching, and fully custom designs based on modern standards.",
+                s3Title: "⚡ 3. Development & Coding", s3Desc: "Optimized, clean, and robust frontend and backend implementation.",
+                s4Title: "🚀 4. Final Testing & Deployment", s4Desc: "Quality assurance, performance checks, compatibility verification, and final delivery.",
+                srvIntroTitle: "Comprehensive & Professional Solutions for Your Business Growth",
+                srvIntroDesc: "Whether you are starting out or looking to upgrade your current platform, our specialized services are delivered with top quality and competitive pricing to drive your digital goals.",
+                servicesTitle: "💎 Specialized Service Pricing",
+                srv1Title: "Hourly Consultation", srv1Desc: "Technical & software architecture consulting", srv1Price: "Negotiable", srv1Btn: "WhatsApp Chat",
+                srv2Title: "Economy Package", srv2Desc: "Ideal for startups and small businesses", srv2f1: "✔ Single-page Website", srv2f2: "✔ Mobile Responsive & Adaptive", srv2f3: "✔ High Loading Speed", srv2Btn: "Order Package",
+                srv3Title: "Standard Package", srv3Desc: "Perfect for companies and stores", srv3f1: "✔ Professional Multi-page Website", srv3f2: "✔ Dedicated Admin Panel", srv3f3: "✔ Secure Database Integration", srv3Btn: "Order Package",
+                aboutIntroTitle: "Meet the Creator of Codes, Ideas, and Digital Platforms",
+                aboutIntroDesc: "Behind every powerful system and engaging website lies the passion, dedication, and expertise of a developer. Learn more here about my background, skills, and vision.",
+                aboutTitle: "👨‍💻 About Me",
+                aboutBadge1: "🎓 Computer Science Graduate", aboutBadge2: "⭐ 5 Years Professional Experience",
+                aboutGreeting: "I'm", aboutSubGreeting: "",
+                aboutDesc: "Computer Science graduate from Kunduz University[cite: 3]. Passionate about programming and web development[cite: 3], I have successfully deployed over 1000+ projects and always strive to deliver the highest quality digital products.",
+                skillWebTitle: "🌐 Web & Database", skillMobTitle: "📱 Tools & Mobile",
+                fCol1Title: "Web Design & Dev", fCol2Title: "Advanced Systems", fCol3Title: "Corporate Services", fCol4Title: "E-commerce Services",
+                f1_1: "Sports Website Design", f1_2: "Kids Website Design", f1_3: "News Website Design", f1_4: "Network Marketing Site", f1_5: "Dry Nuts Website Design", f1_6: "Website SEO", f1_7: "SMS Panel Web Design", f1_8: "Translation Website", f1_9: "E-commerce SEO", f1_10: "Snap Location Setup", f1_11: "Neshan Location Setup",
+                f2_1: "Tourism Website Design", f2_2: "Marketplace Web Design", f2_3: "Legacy to New Migration", f2_4: "Dynamic Site Design", f2_5: "Static Site Design", f2_6: "Material Design Site", f2_7: "Affordable Web Design", f2_8: "Web Graphic Design", f2_9: "Web Design Methods", f2_10: "Exhibition Website", f2_11: "Art Website Design",
+                f3_1: "MVC Web Design", f3_2: "Personal Site Design", f3_3: "University Website", f3_4: "Educational Website", f3_5: "Corporate Site Design", f3_6: "Municipality Web Design", f3_7: "Industrial Site Design", f3_8: "Construction Company Site", f3_9: "Medical Website Design", f3_10: "Trading Website Design", f3_11: "Fashion Website Design",
+                f4_1: "E-commerce Store Design", f4_2: "Company Website Design", f4_3: "Web Design Cost", f4_4: "Web Design Steps", f4_5: "Web Design Order", f4_6: "Web Design Contract", f4_7: "Afghanistan Web Agency", f4_8: "Professional Web Design", f4_9: "Responsive Web Design",
+                footerCountry: "📍 Afghanistan", footerCopy: "© All rights reserved for Zulgay Almaas | 2026"
+            }
+        };
+
+        function changeLanguage(lang) {
+            const t = translations[lang];
+            if (!t) return;
+
+            if (lang === 'en') {
+                document.documentElement.setAttribute('dir', 'ltr');
+                document.documentElement.setAttribute('lang', 'en');
+            } else {
+                document.documentElement.setAttribute('dir', 'rtl');
+                document.documentElement.setAttribute('lang', lang);
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) {
+                    el.innerHTML = t[key];
+                }
+            });
+
+            document.getElementById('page-title').textContent = t.pageTitle;
+            document.getElementById('langSwitch').value = lang;
+            document.getElementById('langSwitchMobile').value = lang;
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const btn = document.getElementById('themeToggleBtn');
+            const btnMob = document.getElementById('themeToggleBtnMobile');
+            
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.setAttribute('data-theme', 'light');
+                btn.textContent = '☀️';
+                btnMob.textContent = '☀️ حالت';
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                btn.textContent = '🌙';
+                btnMob.textContent = '🌙 حالت';
+            }
+        }
+
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const overlay = document.getElementById('overlay');
+        const menuToggleBtn = document.getElementById('menuToggleBtn');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+        const drawerLinks = document.querySelectorAll('.drawer-link');
+
+        function openDrawer() {
+            mobileDrawer.classList.add('open');
+            overlay.classList.add('active');
+        }
+
+        function closeDrawer() {
+            mobileDrawer.classList.remove('open');
+            overlay.classList.remove('active');
+        }
+
+        menuToggleBtn.addEventListener('click', openDrawer);
+        closeDrawerBtn.addEventListener('click', closeDrawer);
+        overlay.addEventListener('click', closeDrawer);
+        drawerLinks.forEach(link => link.addEventListener('click', closeDrawer));
+
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.from(".animate-item", {
+                duration: 1,
+                y: 40,
+                opacity: 0,
+                stagger: 0.15,
+                ease: "power3.out"
+            });
+
+            gsap.utils.toArray(".animate-card").forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top 88%",
+                        toggleActions: "play none none reverse"
+                    },
+                    duration: 0.7,
+                    y: 40,
+                    opacity: 0,
+                    ease: "power2.out",
+                    delay: (i % 3) * 0.05
+                });
+            });
+
+            const navItems = document.querySelectorAll(".nav-item");
+            navItems.forEach(item => {
+                item.addEventListener("click", function() {
+                    navItems.forEach(nav => nav.classList.remove("active"));
+                    this.classList.add("active");
+                });
+            });
+
+            const tiltElements = [document.getElementById('avatarTilt'), document.getElementById('aboutPhotoTilt')];
+            tiltElements.forEach(el => {
+                if(!el) return;
+                el.addEventListener("mousemove", (e) => {
+                    const rect = el.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    gsap.to(el, {
+                        rotationY: x * 0.2,
+                        rotationX: -y * 0.2,
+                        scale: 1.08,
+                        duration: 0.2,
+                        ease: "power1.out"
+                    });
+                });
+
+                el.addEventListener("mouseleave", () => {
+                    gsap.to(el, {
+                        rotationY: 0,
+                        rotationX: 0,
+                        scale: 1,
+                        duration: 0.5,
+                        ease: "elastic.out(1, 0.4)"
+                    });
+                });
+            });
+
+            const cards = document.querySelectorAll(".project-card, .service-card");
+            cards.forEach(card => {
+                card.addEventListener("mouseenter", () => {
+                    gsap.to(card, { y: -6, scale: 1.02, duration: 0.3, ease: "power2.out" });
+                });
+                card.addEventListener("mouseleave", () => {
+                    gsap.to(card, { y: 0, scale: 1, duration: 0.3, ease: "power2.out" });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
